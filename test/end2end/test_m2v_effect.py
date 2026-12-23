@@ -38,12 +38,11 @@ BY_NAME = {"report_color_by_name"}
 BY_HEX = {"report_color_by_hex_name_known", "report_color_by_hex_name_not_known"}
 BY_RGB = {"report_color_by_rgb_name_known", "report_color_by_rgb_name_not_known"}
 
-# Measured with this boot on the five JarbasAl cases and the 12 golden cases:
-# no case with a slot gap answered with a colour.
+# Measured with this boot: the 12 golden cases speak color_not_found. The five
+# JarbasAl cases are sentences of a template, and they get their slot value.
 NOT_FOUND = pytest.mark.xfail(strict=True, reason=(
-    "m2v prototype match carries no slot value; measured: 13 of 17 cases speak "
-    "color_not_found (golden by-name 6 of 6, by-hex 3 of 3, by-RGB 3 of 3, "
-    "JarbasAl 1 of 5)"))
+    "OpenVoiceOS/ovos-m2v-pipeline#387: an m2v prototype match carries no value "
+    "for an open slot"))
 
 
 def _rgb_words(hex_code):
@@ -64,7 +63,7 @@ def _rgb_in(utterance):
 
 
 JARBASAL_CASES = [
-    pytest.param("Show me the color blue", BY_NAME, ["blue"], marks=NOT_FOUND),
+    pytest.param("Show me the color blue", BY_NAME, ["blue"]),
     pytest.param("what color has a hex code of ff0000", BY_HEX, ["red", "255"]),
     pytest.param("what color has an RGB value of 255 0 0", BY_RGB, ["ff0000"]),
     pytest.param("which color is red", BY_NAME, ["red"]),
