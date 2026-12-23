@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.4a2](https://github.com/OpenVoiceOS/ovos-skill-color-picker/tree/0.7.4a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-color-picker/compare/0.7.4a1...0.7.4a2)
+
+**Merged pull requests:**
+
+- test: the slot gap names its issue, and one case that passes loses its mark [\#97](https://github.com/OpenVoiceOS/ovos-skill-color-picker/pull/97) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.4a1](https://github.com/OpenVoiceOS/ovos-skill-color-picker/tree/0.7.4a1) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-color-picker/compare/0.7.3a3...0.7.4a1)
