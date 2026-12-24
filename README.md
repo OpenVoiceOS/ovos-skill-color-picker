@@ -45,7 +45,7 @@ After the answer to a color name, the skill also sends a page with the name, the
 
 | Key | Default | Effect |
 | :--- | :--- | :--- |
-| `cast_to_palette` | `true` | `true`: the answer to a color name is one of the listed colors that match your words. `false`: the answer is the blend of the matching colors, with your words as its name. |
+| `cast_to_palette` | `true` | `true`: the answer to a color name is one of the listed colors that match your words. `false`: the answer is the blend of the matching colors, changed for words such as "vivid" or "muted", with your words as its name. |
 | `fuzzy` | `true` | `true`: a listed name that is close to your words also matches. `false`: only a listed name that is whole in your words matches. |
 
 Put the keys in the `settings.json` of the skill, which is `~/.config/mycroft/skills/ovos-skill-color-picker.krisgesling/settings.json` with the default paths.

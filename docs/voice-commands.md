@@ -60,7 +60,7 @@ flowchart TD
 
 Because of this order, three numbers that have 3 or 6 digits in total are a hex code. For example, "which color is 10 20 30" gives the answer for the hex code `102030`. Say "what color has the RGB value of 10 20 30" to get the answer for the RGB values.
 
-The name in the answer comes from the color lists of ovos-color-parser, so it can differ from your words. The [settings](../README.md#settings) change how the skill selects the color.
+With the default settings, the name in the answer comes from the color lists of ovos-color-parser, so it can differ from your words. When `cast_to_palette` is `false`, the name is your words. The [settings](../README.md#settings) change how the skill selects the color.
 
 ## Hex codes and RGB values
 

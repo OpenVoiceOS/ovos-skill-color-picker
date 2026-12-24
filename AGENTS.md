@@ -47,7 +47,7 @@ python3 docs/check_examples.py
 - Each locale ships each en-US intent file (`test_golden_utterances.py`).
 - Each locale with intent files has a golden sentence file (`test_golden_utterances.py`).
 - On the m2v prototype pipeline, golden sentences must reach their intent and negative sentences must reach no intent of the skill (`test_golden_utterances.py`). `ovoscope_min_routing_rate` in `pyproject.toml` sets the pass rate.
-- The sample sentences of `test_m2v_effect.py` must be rows of the en-US golden file.
+- Each sentence of `GOLDEN_SAMPLE` in `test_m2v_effect.py` must be a row of the en-US golden file.
 
 ## Docs
 
@@ -55,4 +55,4 @@ python3 docs/check_examples.py
 
 ## Releases
 
-A merge to `dev` publishes an alpha (`release_workflow.yml`). Do not edit `version.py`.
+A merge to `dev` publishes an alpha (`release_workflow.yml`). A merge that changes only documentation publishes none. Documentation here is the pages and images in `docs/`, and the `.md` files in the root except `CHANGELOG.md` and `LICENSE.md`. A merged pull request of `allcontributors[bot]` or `pre-commit-ci[bot]` publishes none. Do not edit `version.py`.
