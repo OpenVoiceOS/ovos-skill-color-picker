@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.4a3](https://github.com/OpenVoiceOS/ovos-skill-color-picker/tree/0.7.4a3) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-color-picker/compare/0.7.4a2...0.7.4a3)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#100](https://github.com/OpenVoiceOS/ovos-skill-color-picker/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.4a2](https://github.com/OpenVoiceOS/ovos-skill-color-picker/tree/0.7.4a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-color-picker/compare/0.7.4a1...0.7.4a2)
