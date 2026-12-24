@@ -5,7 +5,6 @@
 It reads the files as text and as an AST. It does not import the skill.
 """
 import ast
-import json
 import re
 import sys
 from pathlib import Path
@@ -131,11 +130,11 @@ check("screen: data keys", gui_keys,
 check("screen: page name", True, f"GUI page `{pages[0]}`" in COMMANDS.read_text(encoding="utf-8"))
 
 # voice-commands.md: languages.
-rows = table(COMMANDS, "| Language | Example sentence | Color lists |")
+rows = table(COMMANDS, "| Language | Example sentence |")
 check("languages: locale folders", sorted(path.name for path in LOCALE.iterdir() if path.is_dir()),
       sorted(row[0] for row in rows if row[1] != "not supported"))
 check("languages: rows without a locale", NO_SKILL_LOCALE, {row[0] for row in rows if row[1] == "not supported"})
-for lang, example, _ in rows:
+for lang, example in rows:
     if example == "not supported":
         continue
     sentence = example.strip('"')

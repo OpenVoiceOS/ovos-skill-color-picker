@@ -16,12 +16,12 @@ An OpenVoiceOS skill that gives the hex code and the RGB values of a color, and 
 | `pyproject.toml` | dependencies, the `test` extra and the entry point `ovos-skill-color-picker.krisgesling` |
 | `version.py` | the version, which the release workflows write |
 | `test/unittests/` | handler, resource and loading tests |
-| `test/end2end/` | ovoscope tests, golden sentences and negative sentences for each locale |
+| `test/end2end/` | ovoscope tests, golden sentences for each locale, and negative sentences for each locale except kab |
 | `docs/` | user documentation |
 
 ## Test and lint
 
-The tests need the system packages `swig` and `libfann-dev`.
+`build-tests.yml` and `coverage.yml` install the system packages `swig` and `libfann-dev` before the tests.
 
 ```bash
 uv venv
@@ -33,8 +33,8 @@ python3 docs/check_examples.py
 ```
 
 - `coverage.yml` runs `test/` with coverage of `ovos_skill_color_picker`.
-- `skill-check.yml` fails when an en-US resource is missing.
-- The workflows call the reusable workflows of `OpenVoiceOS/gh-automations`.
+- `skill-check.yml` fails when the `locale/en-US` folder is missing, or when `ovos-spec-lint` reports an error in `locale/`.
+- Each workflow except `conventional-label.yml` calls a reusable workflow of `OpenVoiceOS/gh-automations`.
 - No workflow runs `docs/check_examples.py`.
 
 ## Rules that a test enforces

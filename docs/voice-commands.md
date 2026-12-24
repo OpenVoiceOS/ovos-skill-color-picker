@@ -85,31 +85,31 @@ After `report_color_by_name`, the skill shows the GUI page `single-color`. A hex
 
 ## Languages
 
-The skill selects the color lists by the first part of the language tag. Thus pt-PT uses the pt-BR lists, and es-CO uses the es-ES lists. The dialog files of each language hold the answers.
+The skill gives ovos-color-parser only the first part of the language tag. Thus pt-PT and pt-BR use the same color lists, and es-CO and es-ES use the same color lists. The lists are the folders of [`ovos_color_parser/res`](https://github.com/OpenVoiceOS/ovos-color-parser/tree/dev/ovos_color_parser/res). The parser uses the folder that has the name of that first part. If there is no such folder, it uses the first folder, in name order, whose name starts with that part. The dialog files of each language hold the answers.
 
-| Language | Example sentence | Color lists |
-| :--- | :--- | :--- |
-| pt-PT | "qual é a cor verde" | pt-BR |
-| pt-BR | "como é a cor verde" | pt-BR |
-| es-CO | "muéstrame el color verde" | es-ES |
-| fr-FR | "montre-moi la couleur rouge" | fr-FR |
-| it-IT | "mostra il colore verde" | it-IT |
-| de-DE | "zeig mir die Farbe Grün" | de-DE |
-| nl-NL | "laat me de kleur groen zien" | nl-NL |
-| da-DK | "vis mig farven grøn" | da-DK |
-| kab | "sken-iyi-d ini azegzaw" | kab |
-| hi-IN | not supported | |
-| bn-IN | not supported | |
-| mwr | not supported | |
-| ca-ES | "mostra'm el color verd" | ca-ES |
-| en-US | "show me the color green" | en-US |
-| es-ES | "muéstrame el color verde" | es-ES |
-| eu-ES | "erakutsi berdea kolorea" | eu-ES |
-| fa-IR | "سبز چه رنگی است" | fa-IR |
-| gl-ES | "móstrame a cor verde" | gl-ES |
-| pl-PL | "pokaż mi kolor zielony" | pl-PL |
-| ru-RU | "покажи мне цвет красный" | ru-RU |
-| sv-SE | "visa mig färgen grön" | sv-SE |
+| Language | Example sentence |
+| :--- | :--- |
+| pt-PT | "qual é a cor verde" |
+| pt-BR | "como é a cor verde" |
+| es-CO | "muéstrame el color verde" |
+| fr-FR | "montre-moi la couleur rouge" |
+| it-IT | "mostra il colore verde" |
+| de-DE | "zeig mir die Farbe Grün" |
+| nl-NL | "laat me de kleur groen zien" |
+| da-DK | "vis mig farven grøn" |
+| kab | "sken-iyi-d ini azegzaw" |
+| hi-IN | not supported |
+| bn-IN | not supported |
+| mwr | not supported |
+| ca-ES | "mostra'm el color verd" |
+| en-US | "show me the color green" |
+| es-ES | "muéstrame el color verde" |
+| eu-ES | "erakutsi berdea kolorea" |
+| fa-IR | "سبز چه رنگی است" |
+| gl-ES | "móstrame a cor verde" |
+| pl-PL | "pokaż mi kolor zielony" |
+| ru-RU | "покажи мне цвет красный" |
+| sv-SE | "visa mig färgen grön" |
 
 ---
 [Home](index.md)
