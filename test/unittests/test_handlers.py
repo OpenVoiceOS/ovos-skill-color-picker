@@ -101,8 +101,3 @@ class TestIntentHandlers(unittest.TestCase):
         self.assertIn(self.speak_dialog.call_args.args[0], BY_RGB)
         self.assertEqual(self.speak_dialog.call_args.kwargs["data"]["hex_code"].lower(),
                          "#" + "".join(f"{value:02x}" for value in (0, 128, 255)))
-
-    def test_blacklisted_pronoun_speaks_color_not_found(self):
-        handler = _intent_handlers(self.skill)["request_color_by_name.intent"]
-        handler(Message("", {"color": "that"}))
-        self.assertEqual(self._spoken(), ["color_not_found"])

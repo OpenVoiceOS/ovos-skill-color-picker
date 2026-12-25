@@ -8,12 +8,13 @@ dynamic = ["version"]
 description = "OVOS color picker skill"
 readme = "README.md"
 license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
 authors = [
     {name = "JarbasAi", email = "jarbasai@mailfence.com"}
 ]
 keywords = ["ovos", "skill", "plugin"]
 dependencies = [
-    "ovos-workshop>=9.5.0a1,<10.0.0",
+    "ovos-workshop>=9.5.2a1,<10.0.0",
     "ovos-color-parser"
 ]
 
@@ -23,7 +24,7 @@ test = [
     "ovos-m2v-pipeline>=0.37.3a1",
     "pytest>=7.0.0,<9",
     "pytest-timeout>=2.0.0",
-    "ovos-workshop>=9.5.0a1,<10.0.0",
+    "ovos-workshop>=9.5.2a1,<10.0.0",
     "ovos-bus-client>=2.2.0a1,<3.0.0",
     "ovos-plugin-manager>=2.9.0a1,<3.0.0",
     "ovos-config>=2.1.4a5,<4.0.0",

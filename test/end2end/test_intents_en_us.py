@@ -3,8 +3,8 @@
 Each case boots an in-process MiniCroft with the skill loaded and feeds a real
 utterance through the padacioso pipeline, asserting where it routes and how the
 ``{color}`` slot is filled. One case proves the ``color.blacklist`` slot-value
-exclusion: a bare pronoun ("that") captured by the open ``{color}`` slot is
-rejected as a non-color and re-prompted instead of reported.
+exclusion: the engine leaves ``{color}`` empty for a bare pronoun ("that"), and
+the handler says that it found no color.
 
 Run: pytest test/end2end/ -v
 """
@@ -234,20 +234,15 @@ class TestSiblingNegatives(_RoutingTest):
 class TestBlacklistSlotExclusion(_RoutingTest):
     """A bare pronoun must never be reported as a color.
 
-    The open ``{color}`` slot will capture a demonstrative pronoun ("set the
-    color to that"), but the ``color.blacklist`` slot-value exclusion marks
-    such values as non-colors. The handler rejects them and re-prompts with
-    ``color_not_found`` instead of announcing a bogus color report for
-    "that".
+    ``color.blacklist`` lists "that", so the engine dispatches the intent with
+    no ``{color}`` value (OVOS-INTENT-2 §4.3) and the handler speaks
+    ``color_not_found``.
     """
 
     def test_pronoun_is_not_reported_as_a_color(self):
-        _, spoken = self._run("set the color to that")
-        joined = " ".join(spoken).lower()
-        self.assertNotIn("hex value", joined,
-                         "'that' must not yield a color report")
-        self.assertIn("could not find", joined,
-                      "'that' must be rejected in-handler via color_not_found")
+        intents, spoken = self._run("set the color to that")
+        self.assertEqual(intents, [("request_color_by_name.intent", None)])
+        self.assertIn("could not find", " ".join(spoken).lower())
 
 
 class TestCollectorOwnSession(_RoutingTest):
